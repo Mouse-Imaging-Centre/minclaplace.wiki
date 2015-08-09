@@ -26,7 +26,7 @@ The default mapping is assumed to be outside. In this example of the mouse corte
 
 ![](https://github.com/Mouse-Imaging-Centre/minclaplace/blob/master/sample-middle-adjacent-resisitve.png)
 
-In this case, we want the corpus callosum underneath part of the cingulate to be resistive, otherwise we get weird streamlines that turn a sharp corner, which does not accurately represent what we know the cortical columns to be doing. 
+In this case, we want the corpus callosum underneath part of the cingulate to be resistive, otherwise we get weird streamlines that turn a sharp corner, which does not accurately represent what we know the cortical columns to be doing. Note that part of the amygdala and the colliculi were set to be resistive in mapping file as well.
 
 With the csv file in place, it can converted to a grid suitable for `minclaplace` as follows:
 
