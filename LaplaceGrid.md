@@ -25,3 +25,14 @@ Each row corresponds to an anatomical region in the atlas, with the columns repr
 The default mapping is assumed to be outside. In this example of the mouse cortex the cortical regions, such as cingulate area 24b, are then defined as middle, since that is where we want to measure cortical thickness from. There is one additional boundary definition possible: middle adjacent resistive. This represents an area of the atlas where the equation should be solved, but the inside label adjacent to it will be converted to be resistive instead. Best illustrated with an example:
 
 ![](https://github.com/Mouse-Imaging-Centre/minclaplace/blob/master/sample-middle-adjacent-resisitve.png)
+
+In this case, we want the corpus callosum underneath part of the cingulate to be resistive, otherwise we get weird streamlines that turn a sharp corner, which does not accurately represent what we know the cortical columns to be doing. 
+
+With the csv file in place, it can converted to a grid suitable for `minclaplace` as follows:
+
+     make_laplace_grid --binary_closing -l \
+     Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1_labels.mnc \
+     Dorr_2008_Steadman_2013_Ullmann_2013_mapping_of_labels.csv \
+     output_grid.mnc
+
+This command outputs the grid for the left hemisphere (`-l`, `-r` or `--right` would make it the right hemisphere), adds the optional `--binary-closing` which runs morphological operators to remove small holes in the cortical boundary definition, then provides the MINC file containing the atlas, the csv file with the mapping definitions as described above, and the output volume.
