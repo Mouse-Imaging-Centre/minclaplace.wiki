@@ -5,6 +5,7 @@ In order to produce useful cortical thickness measures, all subjects must have t
 This entry will describe one possible method to achieve consistent cortical thickness measures across a population for later statistical analysis.
 
 Generally, the steps are:
+
 1. Locate (or generate) an atlas with labels consistent with https://github.com/Mouse-Imaging-Centre/minclaplace/wiki/LaplaceGrid
 2. Generate a cortical surface from that atlas using minclapalce
 3. Cleanup, smooth and possibly subsample that surface using AMIRA or meshlab
